@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La2eeto: lost things, back to their owners</title>
+<meta name="description" content="A smart platform connecting people who lost something with whoever found it. Graduation project by Hazem Ekramy Fathy Ebeid.">
+<link rel="stylesheet" href="./style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="scene" id="scene" aria-hidden="true"><div class="thing"><svg viewBox="0 0 64 64"><circle cx="20" cy="22" r="12"/><circle cx="20" cy="22" r="3"/><path d="M29 31l23 23M42 44l7-7M49 51l6-6"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><rect x="7" y="17" width="50" height="35" rx="6"/><path d="M12 17l32-8v8M57 29H42a6 6 0 000 12h15"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><rect x="17" y="5" width="30" height="54" rx="6"/><path d="M27 11h10M29 52h6"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><rect x="13" y="18" width="38" height="40" rx="13"/><path d="M23 18c0-15 18-15 18 0M20 39h24v19M20 39v19"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><circle cx="17" cy="36" r="11"/><circle cx="47" cy="36" r="11"/><path d="M28 34q4-4 8 0M6 34l5-16M58 34l-5-16"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><rect x="5" y="14" width="54" height="37" rx="5"/><circle cx="20" cy="28" r="6"/><path d="M11 43c3-9 15-9 18 0M36 26h16M36 34h16M36 42h9"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="17"/><path d="M32 23v10l7 4M23 18l3-13h12l3 13M23 46l3 13h12l3-13"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><path d="M11 40v-9a21 21 0 0142 0v9"/><rect x="7" y="36" width="12" height="20" rx="5"/><rect x="45" y="36" width="12" height="20" rx="5"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><path d="M5 31C9-1 55-1 59 31c-9-7-18-7-27 0-9-7-18-7-27 0zM32 31v21c0 9-12 9-12 0"/></svg><i>✓</i></div><div class="thing"><svg viewBox="0 0 64 64"><circle cx="32" cy="27" r="15"/><circle cx="18" cy="14" r="7"/><circle cx="46" cy="14" r="7"/><path d="M22 41c-8 20 28 20 20 0M27 25h.1M37 25h.1M29 33q3 3 6 0"/></svg><i>✓</i></div>
+<div class="lens" id="lens"><svg viewBox="0 0 200 200"><circle class="glass" cx="82" cy="82" r="72"/><circle class="rim" cx="82" cy="82" r="72"/><path class="shine" d="M38 66a48 48 0 0130-30"/><path class="grip" d="M135 135l52 52"/></svg></div>
+</div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#home"><svg viewBox="0 0 120 120" width="34" height="34" aria-hidden="true"><circle cx="52" cy="52" r="34" fill="none" stroke="currentColor" stroke-width="10"/><path d="M77 77l27 27" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><path d="M52 32c-11 0-19 8-19 19 0 14 19 31 19 31s19-17 19-31c0-11-8-19-19-19z" fill="#FFC145"/><circle cx="52" cy="51" r="7" fill="#0C0F26"/></svg><b>La2eeto</b></a>
+  <nav id="menu" aria-label="Site sections">
+    <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#features">Features</a><a href="#tech">Tech stack</a><a href="#diagrams">Diagrams</a><a href="#screens">Screens</a><a href="#security">Security</a><a href="#status">Project status</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+</header>
+
+<main id="main">
+<div class="route" id="route">
+  <svg id="routeSvg" aria-hidden="true"><path id="road"/><path id="lane"/><path id="done"/></svg>
+  <div id="stops"></div>
+  <div class="pin" id="pin" aria-hidden="true"><span class="pulse"></span><svg viewBox="0 0 48 62"><path class="body" d="M24 2C11.800 2 2 11.800 2 24c0 16 22 36 22 36s22-20 22-36C46 11.800 36.200 2 24 2z"/><circle cx="24" cy="23" r="9" fill="#fff"/><path class="check" d="M19 23l4 4 7-8"/></svg><em id="pinLabel"></em></div>
+</div>
+
+<section class="sec hero" id="home" data-title="Start"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <h1>What you lost<br>has a way back</h1>
+    <p>La2eeto is a smart platform that connects owners of lost items with the people who found them: reports, automatic matching, safe chat and documented handover.</p>
+    <div class="actions"><a class="btn" href="#journey">See the journey</a><a class="btn ghost" href="#diagrams">Explore diagrams</a></div>
+    <p class="by">Graduation project by <bdi>Hazem Ekramy Fathy Ebeid</bdi></p>
+  </div>
+  <div class="stage" id="stage" aria-label="Illustration: matching a lost report with a found report">
+    <svg class="map" viewBox="0 0 520 480" aria-hidden="true">
+      <rect width="520" height="480" rx="34" fill="#161C42"/>
+      <path d="M-20 90H540M-20 230H540M-20 380H540M90-20V500M260-20V500M420-20V500" stroke="#2A3268" stroke-width="18" fill="none"/>
+      <path d="M-20 440L540 40" stroke="#2A3268" stroke-width="12" fill="none"/>
+      <rect x="112" y="112" width="126" height="96" rx="14" fill="#232B63"/><rect x="282" y="252" width="116" height="106" rx="14" fill="#2B2456"/>
+      <path id="trip" d="M90 380H260V230H420V90" fill="none" stroke="#FFC145" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>
+      <circle cx="90" cy="380" r="13" fill="#7C6CFF"/><circle cx="420" cy="90" r="13" fill="#35E0C0"/>
+      <g><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#trip"/></animateMotion><path d="M0 0c-4-8-18-20-18-32a18 18 0 1136 0c0 12-14 24-18 32z" fill="#FFC145" stroke="#fff" stroke-width="3"/><circle cy="-32" r="6.500" fill="#fff"/></g>
+    </svg>
+    <div class="note lost"><small>Lost report</small><b>Brown wallet</b></div>
+    <div class="note found"><small>Found report</small><b>Leather wallet</b></div>
+    <div class="note match"><strong>92%</strong><span>Possible match<br><small>Illustrative example</small></span></div>
+  </div>
+</div></section>
+
+<section class="sec " id="problem" data-title="Problem"><div class="wrap">
+<div class="split"><header class="head rv"><h2>Why do things get lost and never come back?</h2><p>Lost notices are scattered and noisy, with no reliable way to prove ownership or reach the right owner.</p></header>
+<ul class="pains"><li class="rv"><h3>Scattered notices</h3><p>Posts are spread across Facebook, WhatsApp and groups, with no categories or real search.</p></li>
+<li class="rv"><h3>Fraud and impersonation</h3><p>False ownership claims and fake money requests, with no documented proof to tell the owner from a stranger.</p></li>
+<li class="rv"><h3>No smart matching</h3><p>People open every post by hand, with no automatic suggestions by color, place or time.</p></li>
+<li class="rv"><h3>Unsafe handover</h3><p>Random meetups with no identity check, no record and no rating of the return.</p></li>
+<li class="rv"><h3>Lost privacy</h3><p>Phone numbers are exposed to everyone and private data is posted without safeguards.</p></li>
+<li class="rv"><h3>No statistics</h3><p>No moderation, no audit log and no measure of how many items are actually returned.</p></li></ul></div>
+</div></section>
+
+<section class="sec tint" id="solution" data-title="Solution"><div class="wrap">
+<header class="head rv"><h2>One app, the whole journey</h2><p>La2eeto brings reports, search, matching, chat and handover into one safe, moderated platform.</p></header>
+<div class="bento"><article class="wide rv"><h3>Unified, organized reports</h3><p>A “lost” or “found” report with title, description, category, approximate place, date and photos, reviewed before publishing.</p></article>
+<article class="hot rv"><h3>Smart similarity matching</h3><p>A score built from category 40%, text 30%, location 20% and date 10%. Ranked suggestions, not claims.</p></article>
+<article class=" rv"><h3>Safe in-app chat</h3><p>Text and photo messages with report context, no phone numbers shared, plus block and report.</p></article>
+<article class="wide rv"><h3>Documented claims and handover</h3><p>The owner reviews private evidence, approval is separate from handover, then the return is confirmed and rated.</p></article>
+<article class="wide rv"><h3>Moderation and admin panel</h3><p>Report review, user management, manual matching, support tickets and an audit log.</p></article>
+<article class=" rv"><h3>Arabic and English, light and dark</h3><p>Arabic-first interface with full RTL support, English translation, and light and dark themes.</p></article></div>
+</div></section>
+
+<section class="sec " id="journey" data-title="User journey"><div class="wrap">
+<header class="head rv"><h2>The user journey from first launch</h2><p>From a guest browsing, until the item is back with its owner and the report is closed.</p></header>
+<ol class="timeline"><li class="rv"><i>1</i><div><h3>Browse as a guest</h3><p>Open the app and browse public reports right away, without signing up.</p></div></li><li class="rv"><i>2</i><div><h3>Verified account</h3><p>Email sign-up and verification, with password recovery or phone OTP.</p></div></li><li class="rv"><i>3</i><div><h3>Create a report</h3><p>Lost or found: basic details, category, photos, approximate place, review, then publish.</p></div></li><li class="rv"><i>4</i><div><h3>Automatic matching</h3><p>The system picks opposite reports, scores compatibility and saves the match.</p></div></li><li class="rv"><i>5</i><div><h3>Safe contact</h3><p>A match notification, then in-app chat with report context and attachments.</p></div></li><li class="rv"><i>6</i><div><h3>Claim and handover</h3><p>Private proof, review, approval, handover time, then return confirmation.</p></div></li><li class="rv"><i>7</i><div><h3>Rate and close</h3><p>Both sides rate, the report closes, and statistics and the audit log update.</p></div></li></ol>
+</div></section>
+
+<section class="sec tint" id="features" data-title="Features"><div class="wrap">
+<header class="head rv"><h2>Core features</h2></header>
+<div class="cols"><div class="group rv"><h3>Account and browsing</h3><ul><li>Guest browsing</li><li>Sign-up, login and email verification</li><li>City and approximate area</li><li>Arabic/English, light/dark</li><li>Loading, empty, offline and error states</li></ul></div><div class="group rv"><h3>Reports and search</h3><ul><li>Create, edit and close reports</li><li>Photo upload and management</li><li>Categories and subcategories</li><li>Search, filter, sort and pagination</li><li>Report details and owner profile</li><li>My reports and their status</li><li>Favorites</li></ul></div><div class="group rv"><h3>Communication and trust</h3><ul><li>Real-time chat and messages</li><li>Ownership claims</li><li>In-app and push notifications</li><li>Report content</li><li>Moderation and audit log</li><li>Ratings and feedback</li></ul></div></div>
+<h3 class="sub">Advanced features beyond the core</h3>
+<div class="adv"><article class="rv"><h4>Similarity score matching</h4><p>Category, text, location and date with adjustable weights.</p></article>
+<article class="rv"><h4>Saved searches</h4><p>Save filters and get notified when a matching report arrives.</p></article>
+<article class="rv"><h4>Admin dashboard and analytics</h4><p>Moderation tables, review queues and performance indicators.</p></article>
+<article class="rv"><h4>Account suspension and deletion</h4><p>Temporary or permanent suspension and an account deletion flow.</p></article></div>
+<div class="outs rv"><h3>Out of scope for version one</h3><ul><li>Payments or sales</li><li>Showing phone numbers publicly</li><li>Showing exact coordinates</li><li>Declaring an item “confirmed” as someone's property</li><li>Sharing private claim evidence automatically</li><li>Relying on ratings alone as a trust guarantee</li></ul></div>
+</div></section>
+
+<section class="sec deep" id="tech" data-title="Tech stack"><div class="wrap">
+<header class="head rv"><h2>Built with Flutter and Firebase</h2><p>Arabic right-to-left first, stable versions only and no speculative releases.</p></header>
+<div class="cols"><div class="stack rv"><h3>Interface</h3><dl><div><dt>App</dt><dd><bdi>Flutter + Dart</bdi></dd></div><div><dt>State management</dt><dd><bdi>Riverpod</bdi></dd></div><div><dt>Navigation</dt><dd><bdi>GoRouter</bdi></dd></div><div><dt>Localization</dt><dd><bdi>gen-l10n</bdi></dd></div></dl></div><div class="stack rv"><h3>Firebase services</h3><dl><div><dt>Authentication</dt><dd><bdi>Firebase Auth</bdi></dd></div><div><dt>Database</dt><dd><bdi>Cloud Firestore</bdi></dd></div><div><dt>Files</dt><dd><bdi>Firebase Storage</bdi></dd></div><div><dt>Trusted logic</dt><dd><bdi>Cloud Functions</bdi></dd></div><div><dt>Notifications</dt><dd><bdi>FCM</bdi></dd></div></dl></div><div class="stack rv"><h3>Quality and monitoring</h3><dl><div><dt>App integrity</dt><dd><bdi>App Check</bdi></dd></div><div><dt>Crash reporting</dt><dd><bdi>Crashlytics</bdi></dd></div><div><dt>Analytics</dt><dd><bdi>Firebase Analytics</bdi></dd></div><div><dt>Testing</dt><dd><bdi>flutter_test + integration_test</bdi></dd></div><div><dt>Emulation</dt><dd><bdi>Firebase Emulator Suite</bdi></dd></div></dl></div></div>
+</div></section>
+
+<section class="sec " id="architecture" data-title="Architecture"><div class="wrap">
+<div class="split"><header class="head rv"><h2>A <bdi style="white-space:nowrap">Feature-First</bdi> three-layer architecture</h2><p>Each feature is self-contained with its own layers, and trusted logic lives in Cloud Functions.</p></header>
+<div><div class="layers"><div class="layer rv" style="--i:0"><b><bdi>Presentation</bdi></b><span>Widgets and screens, never calling Firestore directly</span></div><div class="layer rv" style="--i:1"><b><bdi>Domain</bdi></b><span>Entities, use cases and pure business rules</span></div><div class="layer rv" style="--i:2"><b><bdi>Data</bdi></b><span>Repositories, models and mappers: the Firebase boundary</span></div><div class="layer rv" style="--i:3"><b><bdi>Firebase</bdi></b><span>Auth, Firestore, Storage, Functions and FCM</span></div></div>
+<ul class="chips rv" dir="ltr"><li>auth</li><li>home</li><li>reports</li><li>categories</li><li>search</li><li>matching</li><li>claims</li><li>chat</li><li>notifications</li><li>favorites</li><li>profile</li><li>moderation</li></ul>
+<ul class="checks rv"><li>Typed models and explicit localization</li><li>Server timestamps</li><li>Pagination</li><li>Trusted logic in Cloud Functions</li></ul></div></div>
+</div></section>
+
+<section class="sec tint" id="diagrams" data-title="Diagrams"><div class="wrap">
+<header class="head rv"><h2>Analysis diagrams</h2><p>Pick the diagram you want to see, and enlarge it for more detail.</p></header>
+<div class="viewer rv"><div class="tabs" role="tablist" aria-label="Diagrams"><button role="tab" id="tab-erd" aria-controls="p-erd" aria-selected="true" tabindex="0"><b>ERD</b><span>Entity relationships</span></button><button role="tab" id="tab-usecase" aria-controls="p-usecase" aria-selected="false" tabindex="-1"><b>Use Case</b><span>Use cases</span></button><button role="tab" id="tab-context" aria-controls="p-context" aria-selected="false" tabindex="-1"><b>Context</b><span>The system in context</span></button><button role="tab" id="tab-dfd0" aria-controls="p-dfd0" aria-selected="false" tabindex="-1"><b>DFD Level 0</b><span>System data flow</span></button><button role="tab" id="tab-dfd1" aria-controls="p-dfd1" aria-selected="false" tabindex="-1"><b>DFD Level 1</b><span>Smart matching in detail</span></button><button role="tab" id="tab-activity" aria-controls="p-activity" aria-selected="false" tabindex="-1"><b>Activity</b><span>Report lifecycle</span></button><button role="tab" id="tab-sequence" aria-controls="p-sequence" aria-selected="false" tabindex="-1"><b>Sequence</b><span>From new report to notification</span></button><button role="tab" id="tab-sdlc" aria-controls="p-sdlc" aria-selected="false" tabindex="-1"><b>SDLC</b><span>From idea to maintenance</span></button></div>
+<button class="zoom" id="zoom">Enlarge diagram</button><div class="panel on" role="tabpanel" id="p-erd" aria-labelledby="tab-erd"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 720" role="img" aria-label="ERD diagram">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0B3B36"/>
+        </marker>
+      </defs>
+      <!-- edges -->
+      <g class="edges" stroke="#0B3B36" stroke-width="2" fill="none" marker-end="url(#ar)">
+        <path class="draw" style="--d:.4" d="M245 120 L455 120"/>
+        <path class="draw" style="--d:.45" d="M135 205 L135 300"/>
+        <path class="draw" style="--d:.5" d="M135 425 L135 500"/>
+        <path class="draw" style="--d:.55" d="M245 175 L455 345"/>
+        <path class="draw" style="--d:.6" d="M565 215 L565 300"/>
+        <path class="draw" style="--d:.65" d="M655 215 L705 215 L705 565 L675 565"/>
+        <path class="draw" style="--d:.7" d="M875 95 L675 115"/>
+        <path class="draw" style="--d:.72" d="M875 230 L795 230 L795 175 L675 175"/>
+        <path class="draw" style="--d:.75" d="M675 135 L745 135 L745 385 L875 385"/>
+        <path class="draw" style="--d:.8" d="M35 155 L15 155 L15 685 L985 685 L985 595"/>
+      </g>
+      <g class="edge-labels" font-size="15" font-weight="700" fill="#1C5B52" text-anchor="middle">
+        <text x="350" y="110">1:N</text>
+        <text x="152" y="260">1:N</text>
+        <text x="152" y="465">1:N</text>
+        <text x="350" y="268">1:N</text>
+        <text x="582" y="262">1:N</text>
+        <text x="722" y="400">1:N</text>
+        <text x="778" y="100">1:N</text>
+        <text x="836" y="212">1:N</text>
+        <text x="762" y="370">1:N</text>
+        <text x="500" y="700">1:N</text>
+      </g>
+      <!-- entities -->
+      <g class="ent" transform="translate(35,45)">
+        <rect width="210" height="160" rx="12"/><rect class="hdr" width="210" height="34" rx="12"/>
+        <text class="et" x="105" y="23">users</text>
+        <text class="ef" x="14" y="56">🔑 uid (PK)</text><text class="ef" x="14" y="78">fullName · email</text>
+        <text class="ef" x="14" y="100">role · accountStatus</text><text class="ef" x="14" y="122">cityId (FK)</text>
+        <text class="ef" x="14" y="144">rating · counters</text>
+      </g>
+      <g class="ent" transform="translate(455,35)">
+        <rect width="220" height="180" rx="12"/><rect class="hdr" width="220" height="34" rx="12"/>
+        <text class="et" x="110" y="23">reports</text>
+        <text class="ef" x="14" y="56">🔑 reportId (PK)</text><text class="ef" x="14" y="78">userId (FK) → users</text>
+        <text class="ef" x="14" y="100">categoryId (FK)</text><text class="ef" x="14" y="122">type: lost | found</text>
+        <text class="ef" x="14" y="144">status · cityId (FK)</text><text class="ef" x="14" y="166">title · createdAt</text>
+      </g>
+      <g class="ent" transform="translate(875,45)">
+        <rect width="210" height="100" rx="12"/><rect class="hdr" width="210" height="34" rx="12"/>
+        <text class="et" x="105" y="23">categories</text>
+        <text class="ef" x="14" y="56">🔑 categoryId (PK)</text><text class="ef" x="14" y="78">name · parentId</text>
+      </g>
+      <g class="ent" transform="translate(875,185)">
+        <rect width="210" height="100" rx="12"/><rect class="hdr" width="210" height="34" rx="12"/>
+        <text class="et" x="105" y="23">locations</text>
+        <text class="ef" x="14" y="56">🔑 cityId (PK)</text><text class="ef" x="14" y="78">name · areas[]</text>
+      </g>
+      <g class="ent" transform="translate(35,300)">
+        <rect width="210" height="125" rx="12"/><rect class="hdr" width="210" height="34" rx="12"/>
+        <text class="et" x="105" y="23">conversations</text>
+        <text class="ef" x="14" y="56">🔑 conversationId</text><text class="ef" x="14" y="78">participants[]</text>
+        <text class="ef" x="14" y="100">reportId? · lastAt</text>
+      </g>
+      <g class="ent" transform="translate(35,500)">
+        <rect width="210" height="145" rx="12"/><rect class="hdr" width="210" height="34" rx="12"/>
+        <text class="et" x="105" y="23">messages</text>
+        <text class="ef" x="14" y="56">🔑 messageId (PK)</text><text class="ef" x="14" y="78">conversationId (FK)</text>
+        <text class="ef" x="14" y="100">senderId (FK)</text><text class="ef" x="14" y="122">type · body · media</text>
+      </g>
+      <g class="ent" transform="translate(455,300)">
+        <rect width="220" height="145" rx="12"/><rect class="hdr" width="220" height="34" rx="12"/>
+        <text class="et" x="110" y="23">claims</text>
+        <text class="ef" x="14" y="56">🔑 claimId (PK)</text><text class="ef" x="14" y="78">reportId (FK) → reports</text>
+        <text class="ef" x="14" y="100">claimantId (FK) → users</text><text class="ef" x="14" y="122">status · evidence</text>
+      </g>
+      <g class="ent" transform="translate(455,500)">
+        <rect width="220" height="145" rx="12"/><rect class="hdr" width="220" height="34" rx="12"/>
+        <text class="et" x="110" y="23">matches</text>
+        <text class="ef" x="14" y="56">🔑 matchId (PK)</text><text class="ef" x="14" y="78">lostReportId (FK)</text>
+        <text class="ef" x="14" y="100">foundReportId (FK)</text><text class="ef" x="14" y="122">totalScore · status</text>
+      </g>
+      <g class="ent" transform="translate(875,335)">
+        <rect width="210" height="100" rx="12"/><rect class="hdr" width="210" height="34" rx="12"/>
+        <text class="et" x="105" y="23">favorites</text>
+        <text class="ef" x="14" y="56">userId (FK) + reportId</text><text class="ef" x="14" y="78">createdAt</text>
+      </g>
+      <g class="ent" transform="translate(875,480)">
+        <rect width="210" height="115" rx="12"/><rect class="hdr" width="210" height="34" rx="12"/>
+        <text class="et" x="105" y="23">notifications</text>
+        <text class="ef" x="14" y="56">🔑 notificationId</text><text class="ef" x="14" y="78">userId (FK) · type</text>
+        <text class="ef" x="14" y="100">isRead · createdAt</text>
+      </g>
+    </svg></div><ul class="legend"><li>PK: primary key</li><li>FK: logical foreign key (NoSQL reference)</li><li>Subcollections: devices, public/profile and areas</li></ul></div><div class="panel" role="tabpanel" id="p-usecase" aria-labelledby="tab-usecase"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 700" role="img" aria-label="Use case diagram">
+      <!-- system boundary -->
+      <rect x="250" y="24" width="710" height="652" rx="18" fill="#EAF2F0" stroke="#0B3B36" stroke-width="2.5" stroke-dasharray="10 7"/>
+      <text x="605" y="52" class="sys-title" text-anchor="middle">La2eeto System</text>
+      <!-- actors -->
+      <g class="actor" transform="translate(115,150)">
+        <circle cx="0" cy="-40" r="20"/><line x1="0" y1="-20" x2="0" y2="55"/><line x1="-32" y1="0" x2="32" y2="0"/><line x1="0" y1="55" x2="-28" y2="105"/><line x1="0" y1="55" x2="28" y2="105"/>
+        <text x="0" y="138" class="actor-t" text-anchor="middle">User / Guest</text>
+      </g>
+      <g class="actor" transform="translate(1090,150)">
+        <circle cx="0" cy="-40" r="20"/><line x1="0" y1="-20" x2="0" y2="55"/><line x1="-32" y1="0" x2="32" y2="0"/><line x1="0" y1="55" x2="-28" y2="105"/><line x1="0" y1="55" x2="28" y2="105"/>
+        <text x="0" y="138" class="actor-t" text-anchor="middle">Admin</text>
+      </g>
+      <!-- connectors -->
+      <g class="uc-links" stroke="#4B6B60" stroke-width="1.8" fill="none">
+        <path class="draw" style="--d:.4" d="M147 175 L330 120"/>
+        <path class="draw" style="--d:.42" d="M147 190 L330 205"/>
+        <path class="draw" style="--d:.44" d="M147 210 L330 290"/>
+        <path class="draw" style="--d:.46" d="M147 230 L330 375"/>
+        <path class="draw" style="--d:.48" d="M147 250 L330 460"/>
+        <path class="draw" style="--d:.5" d="M147 270 L330 545"/>
+        <path class="draw" style="--d:.52" d="M147 290 L330 630"/>
+        <path class="draw" style="--d:.55" d="M1058 175 L890 120"/>
+        <path class="draw" style="--d:.57" d="M1058 190 L890 205"/>
+        <path class="draw" style="--d:.59" d="M1058 210 L890 290"/>
+        <path class="draw" style="--d:.61" d="M1058 230 L890 375"/>
+        <path class="draw" style="--d:.63" d="M1058 250 L890 460"/>
+        <path class="draw" style="--d:.65" d="M1058 270 L890 545"/>
+        <path class="draw" style="--d:.67" d="M1058 290 L890 630"/>
+      </g>
+      <!-- use cases left -->
+      <g class="uc-set">
+        <ellipse cx="425" cy="120" rx="160" ry="34" style="--d:.5"/><text x="425" y="126">Browse reports as guest</text>
+        <ellipse cx="425" cy="205" rx="160" ry="34" style="--d:.54"/><text x="425" y="211">Sign up · log in · verify</text>
+        <ellipse cx="425" cy="290" rx="160" ry="34" style="--d:.58"/><text x="425" y="296">Create lost / found report</text>
+        <ellipse cx="425" cy="375" rx="160" ry="34" style="--d:.62"/><text x="425" y="381">Search · filter · explore</text>
+        <ellipse cx="425" cy="460" rx="160" ry="34" style="--d:.66"/><text x="425" y="466">Receive smart matches</text>
+        <ellipse cx="425" cy="545" rx="160" ry="34" style="--d:.7"/><text x="425" y="551">Chat and messages</text>
+        <ellipse cx="425" cy="630" rx="160" ry="34" style="--d:.74"/><text x="425" y="636">Ownership claim + handover</text>
+      </g>
+      <g class="uc-set">
+        <ellipse cx="795" cy="120" rx="150" ry="34" style="--d:.52"/><text x="795" y="126">Admin login + MFA</text>
+        <ellipse cx="795" cy="205" rx="150" ry="34" style="--d:.56"/><text x="795" y="211">Review and publish reports</text>
+        <ellipse cx="795" cy="290" rx="150" ry="34" style="--d:.6"/><text x="795" y="296">Manage users and bans</text>
+        <ellipse cx="795" cy="375" rx="150" ry="34" style="--d:.64"/><text x="795" y="381">Manual matching, analytics</text>
+        <ellipse cx="795" cy="460" rx="150" ry="34" style="--d:.68"/><text x="795" y="466">Settings and audit log</text>
+        <ellipse cx="795" cy="545" rx="150" ry="34" style="--d:.72"/><text x="795" y="551">Moderate chats and flags</text>
+        <ellipse cx="795" cy="630" rx="150" ry="34" style="--d:.76"/><text x="795" y="636">Track claims and handovers</text>
+      </g>
+    </svg></div><ul class="legend"><li>Primary actor: user (including guest)</li><li>Admin actor: via custom claim</li><li>The system enforces separation between the two</li></ul></div><div class="panel" role="tabpanel" id="p-context" aria-labelledby="tab-context"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 640" role="img" aria-label="System context diagram">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1C5B52"/>
+        </marker>
+      </defs>
+      <!-- center -->
+      <circle cx="600" cy="320" r="120" fill="#0B3B36"/>
+      <circle cx="600" cy="320" r="134" fill="none" stroke="#F26A2E" stroke-width="3" stroke-dasharray="6 9" class="spin-ring"/>
+      <text x="600" y="310" class="ctx-title" text-anchor="middle">La2eeto System</text>
+      <text x="600" y="345" class="ctx-sub" text-anchor="middle">La2eeto Lost &amp; Found</text>
+      <!-- externals -->
+      <g class="ctx-ent"><rect x="40" y="90" width="200" height="76" rx="12"/><text x="140" y="124" text-anchor="middle">User / Visitor</text><text x="140" y="150" class="sub" text-anchor="middle">Flutter App</text></g>
+      <g class="ctx-ent"><rect x="40" y="470" width="200" height="76" rx="12"/><text x="140" y="504" text-anchor="middle">Admin</text><text x="140" y="530" class="sub" text-anchor="middle">Moderation panel</text></g>
+      <g class="ctx-ent"><rect x="960" y="70" width="210" height="70" rx="12"/><text x="1065" y="112" text-anchor="middle">Firebase Auth</text></g>
+      <g class="ctx-ent"><rect x="960" y="210" width="210" height="70" rx="12"/><text x="1065" y="252" text-anchor="middle">Cloud Firestore</text></g>
+      <g class="ctx-ent"><rect x="960" y="350" width="210" height="70" rx="12"/><text x="1065" y="392" text-anchor="middle">Firebase Storage</text></g>
+      <g class="ctx-ent"><rect x="960" y="490" width="210" height="70" rx="12"/><text x="1065" y="524" text-anchor="middle">Functions + FCM</text><text x="1065" y="548" class="sub" text-anchor="middle">Matching and notifications</text></g>
+      <!-- flows -->
+      <g class="ctx-flow" stroke="#1C5B52" stroke-width="2.2" fill="none" marker-end="url(#ar2)">
+        <path class="draw" style="--d:.45" d="M240 128 L482 252"/>
+        <path class="draw" style="--d:.5" d="M482 300 L240 496"/>
+        <path class="draw" style="--d:.55" d="M240 508 L486 380"/>
+        <path class="draw" style="--d:.6" d="M720 252 L958 118"/>
+        <path class="draw" style="--d:.63" d="M720 320 L958 245"/>
+        <path class="draw" style="--d:.66" d="M716 372 L958 385"/>
+        <path class="draw" style="--d:.69" d="M712 404 L958 512"/>
+      </g>
+      <g class="ctx-flow-labels" text-anchor="middle">
+        <text x="340" y="175">Report · search · claim</text>
+        <text x="345" y="420">Results · alerts</text>
+        <text x="345" y="470">Moderation decisions</text>
+        <text x="845" y="168">Auth and session</text>
+        <text x="845" y="268">Read / write</text>
+        <text x="845" y="410">Photo upload and download</text>
+        <text x="845" y="470">Matching + push</text>
+      </g>
+    </svg></div><ul class="legend"><li>Left: human actors</li><li>Right: external Firebase services</li><li>Two-way flow: request and response</li></ul></div><div class="panel" role="tabpanel" id="p-dfd0" aria-labelledby="tab-dfd0"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 780" role="img" aria-label="Level 0 data flow diagram">
+      <defs>
+        <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1C5B52"/>
+        </marker>
+      </defs>
+      <!-- flows -->
+      <g class="ctx-flow" stroke="#1C5B52" stroke-width="2" fill="none" marker-end="url(#ar3)">
+        <path class="draw" style="--d:.4" d="M200,310 L235,310 L235,88 L268,88"/>
+        <path class="draw" style="--d:.42" d="M268,105 L250,105 L250,330 L200,330"/>
+        <path class="draw" style="--d:.44" d="M200,320 L268,320"/>
+        <path class="draw" style="--d:.46" d="M268,344 L200,344"/>
+        <path class="draw" style="--d:.48" d="M200,300 L215,300 L215,40 L650,40 L650,48"/>
+        <path class="draw" style="--d:.5" d="M200,290 L205,290 L205,16 L940,16 L940,48"/>
+        <path class="draw" style="--d:.52" d="M200,560 L848,560"/>
+        <path class="draw" style="--d:.54" d="M848,585 L200,585"/>
+        <path class="draw" style="--d:.56" d="M850,545 L810,545 L810,175 L655,175 L655,128"/>
+        <path class="draw" style="--d:.58" d="M600,126 L600,288"/>
+        <path class="draw" style="--d:.6" d="M560,330 L460,330 L460,566 L452,566"/>
+        <path class="draw" style="--d:.62" d="M270,566 L230,566 L230,362 L202,362"/>
+        <path class="draw" style="--d:.64" d="M740,50 L740,30 L1105,30 L1105,268"/>
+        <path class="draw" style="--d:.66" d="M740,352 L775,352 L775,430 L1100,430 L1100,392"/>
+        <path class="draw" style="--d:.68" d="M110,366 L110,470 L940,470 L940,368"/>
+        <path class="draw" style="--d:.7" d="M900,368 L900,486 L70,486 L70,368"/>
+        <path class="draw" style="--d:.72" d="M520,126 L520,688"/>
+        <path class="draw" style="--d:.74" d="M360,366 L360,640 L155,640 L155,688"/>
+        <path class="draw" style="--d:.76" d="M680,366 L680,640 L795,640 L795,688"/>
+      </g>
+      <g class="fl" text-anchor="middle">
+        <text x="228" y="190" text-anchor="end">Sign-up and login</text>
+        <text x="228" y="252" text-anchor="end">Session and account state</text>
+        <text x="234" y="308">Messages</text>
+        <text x="235" y="384">Incoming messages</text>
+        <text x="224" y="150" text-anchor="start">Create / edit report</text>
+        <text x="600" y="10" text-anchor="middle">Query and filter</text>
+        <text x="500" y="550">Moderation decisions</text>
+        <text x="500" y="606">Lists and reports</text>
+        <text x="733" y="166" text-anchor="middle">Publish / reject</text>
+        <text x="612" y="210" text-anchor="start">Eligible report</text>
+        <text x="468" y="418" text-anchor="start">Match event</text>
+        <text x="236" y="470" text-anchor="start">Push notification</text>
+        <text x="900" y="20">Photos</text>
+        <text x="900" y="422">Trusted matching</text>
+        <text x="520" y="460">Claim and evidence</text>
+        <text x="520" y="506">Status and handover</text>
+        <text x="530" y="650" text-anchor="start">Write</text>
+        <text x="255" y="632">Messages</text>
+        <text x="740" y="632">Matches</text>
+      </g>
+      <!-- processes -->
+      <g class="proc">
+        <g transform="translate(270,50)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">1.0</text><text class="pt" x="90" y="58">Auth and accounts</text></g>
+        <g transform="translate(560,50)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">2.0</text><text class="pt" x="90" y="58">Report management</text></g>
+        <g transform="translate(850,50)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">3.0</text><text class="pt" x="90" y="58">Search and discovery</text></g>
+        <g transform="translate(270,290)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">5.0</text><text class="pt" x="90" y="58">Chat and messages</text></g>
+        <g transform="translate(560,290)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">4.0</text><text class="pt" x="90" y="58">Smart matching</text></g>
+        <g transform="translate(850,290)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">6.0</text><text class="pt" x="90" y="58">Claims and handover</text></g>
+        <g transform="translate(270,530)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">7.0</text><text class="pt" x="90" y="58">Notifications</text></g>
+        <g transform="translate(850,530)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">8.0</text><text class="pt" x="90" y="58">Moderation and admin</text></g>
+      </g>
+      <!-- external entities -->
+      <g class="ctx-ent"><rect x="30" y="290" width="170" height="76" rx="10"/><text x="115" y="324" text-anchor="middle">User / Visitor</text><text x="115" y="350" class="sub" text-anchor="middle">Flutter App</text></g>
+      <g class="ctx-ent"><rect x="30" y="530" width="170" height="76" rx="10"/><text x="115" y="574" text-anchor="middle">Admin</text></g>
+      <g class="ctx-ent"><rect x="1040" y="270" width="140" height="120" rx="10"/><text x="1110" y="320" text-anchor="middle">External</text><text x="1110" y="346" text-anchor="middle">Firebase</text></g>
+      <!-- data stores -->
+      <g class="ds"><g transform="translate(60,690)"><rect width="190" height="46" rx="6"/><line x1="34" y1="0" x2="34" y2="46"/><text class="dsn" x="17" y="28">D2</text><text class="dst" x="112" y="28" text-anchor="middle">Chats</text></g></g>
+      <g class="ds"><g transform="translate(430,690)"><rect width="190" height="46" rx="6"/><line x1="34" y1="0" x2="34" y2="46"/><text class="dsn" x="17" y="28">D1</text><text class="dst" x="112" y="28" text-anchor="middle">Reports</text></g></g>
+      <g class="ds"><g transform="translate(700,690)"><rect width="190" height="46" rx="6"/><line x1="34" y1="0" x2="34" y2="46"/><text class="dsn" x="17" y="28">D3</text><text class="dst" x="112" y="28" text-anchor="middle">Matches</text></g></g>
+    </svg></div><ul class="legend"><li>Rounded boxes: processes</li><li>Arrows: data flows</li><li>D: data store</li><li>Outer rectangles: external entities</li></ul></div><div class="panel" role="tabpanel" id="p-dfd1" aria-labelledby="tab-dfd1"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 640" role="img" aria-label="Level 1 data flow diagram for matching">
+      <defs>
+        <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1C5B52"/>
+        </marker>
+      </defs>
+      <g class="ctx-flow" stroke="#1C5B52" stroke-width="2" fill="none" marker-end="url(#ar4)">
+        <path class="draw" style="--d:.4" d="M220,290 L250,290 L250,98 L278,98"/>
+        <path class="draw" style="--d:.43" d="M155,558 L155,350 L265,350 L265,120 L278,120"/>
+        <path class="draw" style="--d:.46" d="M460,98 L568,98"/>
+        <path class="draw" style="--d:.49" d="M750,98 L858,98"/>
+        <path class="draw" style="--d:.52" d="M950,136 L950,470 L495,470 L495,558"/>
+        <path class="draw" style="--d:.55" d="M890,136 L890,250 L760,250 L760,368 L752,368"/>
+        <path class="draw" style="--d:.58" d="M750,345 L1008,158"/>
+        <path class="draw" style="--d:.61" d="M700,406 L700,500 L835,500 L835,558"/>
+        <path class="draw" style="--d:.64" d="M450,558 L450,470 L370,470 L370,408"/>
+        <path class="draw" style="--d:.67" d="M330,406 L330,510 L420,510 L420,558"/>
+        <path class="draw" style="--d:.7" d="M750,385 L900,385 L900,465 L1008,465"/>
+      </g>
+      <g class="fl" text-anchor="middle">
+        <text x="274" y="210" text-anchor="start">Eligible report</text>
+        <text x="163" y="430" text-anchor="start">Report data</text>
+        <text x="514" y="44">Opposite candidates</text>
+        <text x="804" y="86">totalScore</text>
+        <text x="720" y="460">Match ≥ threshold</text>
+        <text x="806" y="240">Match event</text>
+        <text x="985" y="240">push notification</text>
+        <text x="767" y="490">Notify</text>
+        <text x="410" y="460">Old matches</text>
+        <text x="375" y="534">Expired</text>
+        <text x="905" y="455" text-anchor="end">Suggestions to user</text>
+      </g>
+      <g class="proc">
+        <g transform="translate(280,60)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">4.1</text><text class="pt" x="90" y="58">Filter eligible reports</text></g>
+        <g transform="translate(570,60)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">4.2</text><text class="pt" x="90" y="58">Similarity score</text></g>
+        <g transform="translate(860,60)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">4.3</text><text class="pt" x="90" y="58">Save match</text></g>
+        <g transform="translate(570,330)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">4.4</text><text class="pt" x="90" y="58">Notify both sides</text></g>
+        <g transform="translate(280,330)"><rect width="180" height="76" rx="14"/><text class="pn" x="90" y="32">4.5</text><text class="pt" x="90" y="58">Expire old matches</text></g>
+      </g>
+      <g class="ctx-ent"><rect x="40" y="260" width="180" height="76" rx="10"/><text x="130" y="294" text-anchor="middle">2.0 Reports</text><text x="130" y="320" class="sub" text-anchor="middle">Event source</text></g>
+      <g class="ctx-ent"><rect x="1010" y="145" width="170" height="70" rx="10"/><text x="1095" y="187" text-anchor="middle">FCM / Push</text></g>
+      <g class="ctx-ent"><rect x="1010" y="430" width="170" height="70" rx="10"/><text x="1095" y="472" text-anchor="middle">User</text></g>
+      <g class="ds"><g transform="translate(60,560)"><rect width="190" height="46" rx="6"/><line x1="34" y1="0" x2="34" y2="46"/><text class="dsn" x="17" y="28">D1</text><text class="dst" x="112" y="28" text-anchor="middle">Reports</text></g></g>
+      <g class="ds"><g transform="translate(400,560)"><rect width="190" height="46" rx="6"/><line x1="34" y1="0" x2="34" y2="46"/><text class="dsn" x="17" y="28">D3</text><text class="dst" x="112" y="28" text-anchor="middle">Matches</text></g></g>
+      <g class="ds"><g transform="translate(740,560)"><rect width="190" height="46" rx="6"/><line x1="34" y1="0" x2="34" y2="46"/><text class="dsn" x="17" y="28">D4</text><text class="dst" x="112" y="28" text-anchor="middle">Notifications</text></g></g>
+      <text class="formula" x="660" y="168" text-anchor="middle">0.40·category + 0.30·text + 0.20·location + 0.10·date</text>
+    </svg></div><ul class="legend"><li>4.1 reads reports from D1</li><li>4.2 applies the score weights</li><li>4.3 stores only matches above threshold</li><li>4.4 sends push</li></ul></div><div class="panel" role="tabpanel" id="p-activity" aria-labelledby="tab-activity"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 700" role="img" aria-label="Report lifecycle activity diagram">
+      <defs>
+        <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0B3B36"/>
+        </marker>
+      </defs>
+      <g class="act-flow" stroke="#0B3B36" stroke-width="2.4" fill="none" marker-end="url(#ar5)">
+        <path class="draw" style="--d:.35" d="M90,90 L126,90"/>
+        <path class="draw" style="--d:.38" d="M320,90 L366,90"/>
+        <path class="draw" style="--d:.41" d="M560,90 L576,90"/>
+        <path class="draw" style="--d:.44" d="M740,90 L826,90"/>
+        <path class="draw" style="--d:.47" d="M660,140 L660,596"/>
+        <path class="draw" style="--d:.5" d="M930,118 L930,196"/>
+        <path class="draw" style="--d:.53" d="M930,300 L930,426"/>
+        <path class="draw" style="--d:.56" d="M1010,250 L1075,250 L1075,64 L1012,64"/>
+        <path class="draw" style="--d:.59" d="M850,430 L802,430"/>
+        <path class="draw" style="--d:.62" d="M598,430 L552,430"/>
+        <path class="draw" style="--d:.65" d="M388,430 L342,430"/>
+        <path class="draw" style="--d:.68" d="M470,480 L470,545 L1140,545 L1140,90 L1034,90"/>
+        <path class="draw" style="--d:.71" d="M148,430 L110,430 L110,606"/>
+        <path class="draw" style="--d:.74" d="M760,628 L774,628"/>
+        <path class="draw" style="--d:.77" d="M830,628 L1030,628 L1084,628"/>
+        <path class="draw" style="--d:.8" d="M830,118 L820,118 L820,628 L826,628"/>
+      </g>
+      <g class="act-labels">
+        <text x="784" y="80" text-anchor="middle">Yes</text>
+        <text x="676" y="360" text-anchor="start">No</text>
+        <text x="1090" y="170" text-anchor="start">No: stays active</text>
+        <text x="826" y="418" text-anchor="middle">Yes</text>
+        <text x="575" y="392" text-anchor="middle">✓ Evidence</text>
+        <text x="364" y="418" text-anchor="middle">Yes</text>
+        <text x="1132" y="340" text-anchor="end">No: active again</text>
+        <text x="814" y="300" text-anchor="end">Manual close</text>
+      </g>
+      <!-- start -->
+      <circle cx="70" cy="90" r="20" fill="#0B3B36"/>
+      <!-- actions -->
+      <g class="act"><g transform="translate(130,62)"><rect width="190" height="56" rx="14"/><text x="95" y="34" text-anchor="middle">Create report (draft)</text></g></g>
+      <g class="act"><g transform="translate(370,62)"><rect width="190" height="56" rx="14"/><text x="95" y="34" text-anchor="middle">Submit for review</text></g></g>
+      <g class="act"><g transform="translate(830,62)"><rect width="200" height="56" rx="14"/><text x="100" y="34" text-anchor="middle">Active</text></g></g>
+      <g class="act"><g transform="translate(600,402)"><rect width="200" height="56" rx="14"/><text x="100" y="34" text-anchor="middle">Under claim</text></g></g>
+      <g class="act ok"><g transform="translate(150,402)"><rect width="190" height="56" rx="14"/><text x="95" y="34" text-anchor="middle">Returned ✓</text></g></g>
+      <g class="act bad"><g transform="translate(560,600)"><rect width="200" height="56" rx="14"/><text x="100" y="34" text-anchor="middle">Rejected</text></g></g>
+      <g class="act bad"><g transform="translate(830,600)"><rect width="200" height="56" rx="14"/><text x="100" y="34" text-anchor="middle">Closed</text></g></g>
+      <!-- decisions -->
+      <g class="dec"><g transform="translate(660,90)"><path d="M0,-50 L80,0 L0,50 L-80,0 Z"/><text y="6" text-anchor="middle">Accepted?</text></g></g>
+      <g class="dec"><g transform="translate(930,250)"><path d="M0,-50 L80,0 L0,50 L-80,0 Z"/><text y="6" text-anchor="middle">Match?</text></g></g>
+      <g class="dec"><g transform="translate(930,430)"><path d="M0,-50 L80,0 L0,50 L-80,0 Z"/><text y="6" text-anchor="middle">Claim?</text></g></g>
+      <g class="dec"><g transform="translate(470,430)"><path d="M0,-50 L80,0 L0,50 L-80,0 Z"/><text y="6" text-anchor="middle">Approved?</text></g></g>
+      <!-- ends -->
+      <g class="endnode"><g transform="translate(110,628)"><circle r="20"/><circle r="10"/></g></g>
+      <g class="endnode"><g transform="translate(797,628)"><circle r="20"/><circle r="10"/></g></g>
+      <g class="endnode"><g transform="translate(1110,628)"><circle r="20"/><circle r="10"/></g></g>
+    </svg></div><ul class="legend"><li>Diamond: decision</li><li>Rectangle: activity</li><li>Double circle: end</li><li>Trusted transitions run on the server</li></ul></div><div class="panel" role="tabpanel" id="p-sequence" aria-labelledby="tab-sequence"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 700" role="img" aria-label="Sequence diagram for report creation and matching">
+      <defs>
+        <marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0B3B36"/>
+        </marker>
+      </defs>
+      <!-- lifelines -->
+      <g class="life-line">
+        <line x1="110" y1="76" x2="110" y2="660"/>
+        <line x1="340" y1="76" x2="340" y2="660"/>
+        <line x1="600" y1="76" x2="600" y2="660"/>
+        <line x1="850" y1="76" x2="850" y2="660"/>
+        <line x1="1080" y1="76" x2="1080" y2="660"/>
+      </g>
+      <!-- heads -->
+      <g class="life-head"><g transform="translate(20,24)"><rect width="180" height="52" rx="12"/><text x="90" y="33" text-anchor="middle">User</text></g></g>
+      <g class="life-head alt"><g transform="translate(250,24)"><rect width="180" height="52" rx="12"/><text x="90" y="33" text-anchor="middle">Flutter app</text></g></g>
+      <g class="life-head hot"><g transform="translate(510,24)"><rect width="180" height="52" rx="12"/><text x="90" y="33" text-anchor="middle">Cloud Functions</text></g></g>
+      <g class="life-head alt"><g transform="translate(760,24)"><rect width="180" height="52" rx="12"/><text x="90" y="33" text-anchor="middle">Cloud Firestore</text></g></g>
+      <g class="life-head warn"><g transform="translate(990,24)"><rect width="180" height="52" rx="12"/><text x="90" y="33" text-anchor="middle">FCM Push</text></g></g>
+      <!-- activations -->
+      <g class="activ">
+        <rect x="332" y="108" width="16" height="494" rx="4"/>
+        <rect x="592" y="258" width="16" height="246" rx="4"/>
+        <rect x="842" y="158" width="16" height="434" rx="4"/>
+        <rect x="1072" y="472" width="16" height="66" rx="4"/>
+      </g>
+      <!-- messages -->
+      <g class="seq-msg" marker-end="url(#ar6)">
+        <path class="draw" style="--d:.4" d="M118,115 L330,115"/>
+        <path class="draw" style="--d:.44" d="M350,165 L840,165"/>
+        <path class="draw ret" style="--d:.48" d="M842,215 L352,215"/>
+        <path class="draw" style="--d:.52" d="M350,265 L590,265"/>
+        <path class="draw" style="--d:.56" d="M608,315 L840,315"/>
+        <path class="draw" style="--d:.6" d="M608,360 L670,360 L670,392 L610,392"/>
+        <path class="draw" style="--d:.64" d="M608,430 L840,430"/>
+        <path class="draw" style="--d:.68" d="M608,480 L1070,480"/>
+        <path class="draw" style="--d:.72" d="M1072,530 L122,530"/>
+        <path class="draw" style="--d:.76" d="M118,580 L330,580"/>
+      </g>
+      <g class="seq-labels">
+        <text x="224" y="106" text-anchor="middle">1. Create report (data + photos)</text>
+        <text x="595" y="156" text-anchor="middle">2. write report {status: pendingReview}</text>
+        <text x="597" y="206" text-anchor="middle">3. reportId (ack)</text>
+        <text x="470" y="256" text-anchor="middle">4. trigger onReportCreated</text>
+        <text x="724" y="306" text-anchor="middle">5. query eligible opposite reports</text>
+        <text x="726" y="348" text-anchor="middle">6. totalScore = .4C+.3T+.2L+.1D</text>
+        <text x="724" y="421" text-anchor="middle">7. upsert matches {totalScore}</text>
+        <text x="950" y="471" text-anchor="middle">8. push if ≥ threshold</text>
+        <text x="597" y="521" text-anchor="middle">9. Alert: new 92% match</text>
+        <text x="224" y="571" text-anchor="middle">10. View suggestions and respond</text>
+      </g>
+    </svg></div><ul class="legend"><li>Solid arrow: request</li><li>Dashed arrow: response</li><li>Bar: activation period</li></ul></div><div class="panel" role="tabpanel" id="p-sdlc" aria-labelledby="tab-sdlc"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1200 470" role="img" aria-label="Software development life cycle">
+      <defs>
+        <marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#F26A2E"/>
+        </marker>
+      </defs>
+      <g class="sldc">
+        <g transform="translate(25,110)" style="--d:.3"><path class="ch" fill="#0B3B36" d="M0,0 L155,0 L180,55 L155,110 L0,110 L25,55 Z"/><text x="97" y="50" text-anchor="middle">1 · Analysis</text><text x="97" y="76" class="sub" text-anchor="middle">Study + SPEC</text></g>
+        <g transform="translate(210,110)" style="--d:.38"><path class="ch" fill="#1C5B52" d="M0,0 L155,0 L180,55 L155,110 L0,110 L25,55 Z"/><text x="97" y="50" text-anchor="middle">2 · Design</text><text x="97" y="76" class="sub" text-anchor="middle">ERD + security + UI</text></g>
+        <g transform="translate(395,110)" style="--d:.46"><path class="ch" fill="#22806B" d="M0,0 L155,0 L180,55 L155,110 L0,110 L25,55 Z"/><text x="97" y="50" text-anchor="middle">3 · Development</text><text x="97" y="76" class="sub" text-anchor="middle">Flutter + Firebase</text></g>
+        <g transform="translate(580,110)" style="--d:.54"><path class="ch" fill="#1FA97A" d="M0,0 L155,0 L180,55 L155,110 L0,110 L25,55 Z"/><text x="97" y="50" text-anchor="middle">4 · Testing</text><text x="97" y="76" class="sub" text-anchor="middle">Unit + Integration</text></g>
+        <g transform="translate(765,110)" style="--d:.62"><path class="ch" fill="#F26A2E" d="M0,0 L155,0 L180,55 L155,110 L0,110 L25,55 Z"/><text x="97" y="50" text-anchor="middle">5 · Release</text><text x="97" y="76" class="sub" text-anchor="middle">App Check + CI</text></g>
+        <g transform="translate(950,110)" style="--d:.7"><path class="ch" fill="#F5A524" d="M0,0 L155,0 L180,55 L155,110 L0,110 L25,55 Z"/><text x="97" y="50" text-anchor="middle">6 · Maintenance</text><text x="97" y="76" class="sub" text-anchor="middle">Monitor + improve</text></g>
+      </g>
+      <g class="sldc-notes" style="--d:.8">
+        <text x="115" y="262" text-anchor="middle">User requirements</text><text x="115" y="286" text-anchor="middle">PROJECT_SPEC document</text>
+        <text x="300" y="262" text-anchor="middle">ERD/DFD diagrams</text><text x="300" y="286" text-anchor="middle">Firestore rules</text>
+        <text x="485" y="262" text-anchor="middle">Feature-first structure</text><text x="485" y="286" text-anchor="middle">Presentation↔Data layers</text>
+        <text x="670" y="262" text-anchor="middle">88 unit tests</text><text x="670" y="286" text-anchor="middle">Integration on emulator</text>
+        <text x="855" y="262" text-anchor="middle">Crashlytics + Analytics</text><text x="855" y="286" text-anchor="middle">Version control</text>
+        <text x="1040" y="262" text-anchor="middle">Crash follow-up</text><text x="1040" y="286" text-anchor="middle">Continuous improvements</text>
+      </g>
+      <path class="loop" d="M1040,225 L1040,395 L115,395 L115,230" fill="none" stroke="#F26A2E" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#ar7)"/>
+      <text x="577" y="386" text-anchor="middle" class="loop-label">Iterative cycle · continuous improvement</text>
+    </svg></div><ul class="legend"><li>Waterfall + Iterative</li><li>Every phase documented in docs/</li><li>Testing built in, not postponed</li></ul></div></div>
+</div></section>
+
+<section class="sec " id="screens" data-title="Screens"><div class="wrap">
+<header class="head rv"><h2>From Figma to the app</h2><p>15 screen sections, 250+ user screens and 68 admin screens, over 320 design frames in total.</p></header>
+<div class="shots"><figure class="shot"><div class="frame"><img src="assets/ui_splash.jpg" alt="Splash screen" loading="lazy"></div><figcaption>Splash screen</figcaption></figure><figure class="shot"><div class="frame"><img src="assets/ui_home.jpg" alt="Home" loading="lazy"></div><figcaption>Home</figcaption></figure><figure class="shot"><div class="frame"><img src="assets/ui_item.jpg" alt="Report details" loading="lazy"></div><figcaption>Report details</figcaption></figure><figure class="shot"><div class="frame"><img src="assets/ui_matches.jpg" alt="Smart matches" loading="lazy"></div><figcaption>Smart matches</figcaption></figure></div>
+<div class="admin"><div class="rv"><h3 class="sub">Admin control panel</h3><ul class="checks two"><li>Two-factor login (MFA)</li><li>Manage users and bans</li><li>Review and publish reports</li><li>Manual matching, analytics</li><li>Claims and handover</li><li>Moderate chats and flags</li><li>Support tickets and complaints</li><li>Category management</li><li>Notification management</li><li>Global search, filters and export</li><li>System settings</li><li>Audit log</li></ul></div>
+<figure class="shot desk rv"><div class="frame"><img src="assets/admin_dash.jpg" alt="Main admin dashboard" loading="lazy"></div><figcaption>Main admin dashboard</figcaption></figure></div>
+</div></section>
+
+<section class="sec deep" id="security" data-title="Security"><div class="wrap">
+<header class="head rv"><h2>Data security with Firestore rules</h2><p>88 unit tests for the rules, run on the Firebase Emulator as part of Phase A.</p></header>
+<div class="rules"><article class="rv"><h3>Deny by default</h3><p>All access is denied unless the rules explicitly allow it.</p></article>
+<article class="rv"><h3>Admin via custom claim</h3><p>The admin role is set only with the Admin SDK. A role written in a document is never trusted.</p></article>
+<article class="rv"><h3>Strict ownership</h3><p>isOwner(uid) for read and update, with allowed-key lists on create and update.</p></article>
+<article class="rv"><h3>Separate public profile</h3><p>users/{id}/public/profile is for public display. The private document is for the owner and admin only.</p></article>
+<article class="rv"><h3>Server timestamps</h3><p>createdAt == request.time is required, so the client cannot fake the creation date.</p></article>
+<article class="rv"><h3>No sensitive data</h3><p>No passwords, tokens or exact coordinates in public documents.</p></article></div>
+</div></section>
+
+<section class="sec " id="matching" data-title="Smart matching"><div class="wrap">
+<div class="split"><header class="head rv"><h2>Try the matching formula</h2><p>Move the sliders and watch the score change. The score only ranks suggestions and is not proof of ownership. Weights and threshold are adjustable.</p></header>
+<div class="calc rv"><output id="score"><b>92</b><span>%</span></output>
+<label><span>Category <small>weight 40%</small></span><input type="range" min="0" max="100" value="100" data-w="40" aria-label="Category similarity"><em>100%</em></label><label><span>Text <small>weight 30%</small></span><input type="range" min="0" max="100" value="80" data-w="30" aria-label="Text similarity"><em>80%</em></label><label><span>Location <small>weight 20%</small></span><input type="range" min="0" max="100" value="90" data-w="20" aria-label="Location similarity"><em>90%</em></label><label><span>Date <small>weight 10%</small></span><input type="range" min="0" max="100" value="100" data-w="10" aria-label="Date similarity"><em>100%</em></label>
+<code dir="ltr">totalScore = 0.40·category + 0.30·text + 0.20·location + 0.10·date</code></div></div>
+</div></section>
+
+<section class="sec tint" id="status" data-title="Project status"><div class="wrap">
+<header class="head rv"><h2>Progress so far</h2></header>
+<div class="stats rv"><div><b data-to="88">88</b><span>unit tests, all passing</span></div><div><b data-to="320">320</b><span>Figma design frames</span></div><div><b data-to="16">16</b><span>Firestore collections</span></div><div><b data-to="12">12</b><span>planned Flutter features</span></div></div>
+<div class="phases"><article class="done rv"><small>Done</small><h3>Phase A: database</h3><p>16 collections, strict security rules and a passing integration test on the emulator.</p></article>
+<article class="done rv"><small>Done</small><h3>Phase B: authentication</h3><p>Sign-up, login, email verification, password recovery and public profile. 88 of 88 tests pass.</p></article>
+<article class="next rv"><small>Next</small><h3>Core features</h3><p>Reports, search, matching, chat and claims, based on the SPEC document.</p></article></div>
+<p class="docs rv" dir="ltr"><span>docs/PROJECT_SPEC</span><span>docs/AUTHENTICATION</span><span>docs/FIREBASE_SETUP</span><span>docs/ENVIRONMENT_SETUP</span></p>
+</div></section>
+
+<section class="sec deep end" id="end" data-title="Back with its owner"><div class="wrap">
+  <div class="rv"><svg viewBox="0 0 120 120" width="92" height="92" aria-hidden="true"><circle cx="52" cy="52" r="34" fill="none" stroke="currentColor" stroke-width="10"/><path d="M77 77l27 27" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><path d="M52 32c-11 0-19 8-19 19 0 14 19 31 19 31s19-17 19-31c0-11-8-19-19-19z" fill="#FFC145"/><circle cx="52" cy="51" r="7" fill="#0C0F26"/></svg><h2>Back with its owner</h2><p>La2eeto: where things return to their owners, safely and reliably.</p>
+  <p class="by">By <bdi>Hazem Ekramy Fathy Ebeid</bdi></p><p class="q">Thank you. Any questions?</p><a class="btn" href="#home">Back to top</a></div>
+</div></section>
+</main>
+<footer class="foot">La2eeto, graduation project 2026</footer>
+<script src="./script.js"></script>
+</body>
+</html>
